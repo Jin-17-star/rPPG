@@ -1,0 +1,78 @@
+"""实时 rPPG 项目的集中配置。"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+# 摄像头
+CAMERA_INDEX = 0
+CAMERA_WIDTH = 1280
+CAMERA_HEIGHT = 720
+CAMERA_FPS = 30
+CAMERA_SWITCH_LIMIT = 4
+
+# SCRFD / InsightFace
+SCRFD_MODEL_NAME = "buffalo_l"
+SCRFD_PROVIDERS = ["CPUExecutionProvider"]
+SCRFD_CTX_ID = -1
+SCRFD_DETECTION_SIZE = (640, 640)
+SCRFD_DETECTION_THRESHOLD = 0.5
+
+# 检测与跟踪
+DETECTION_INTERVAL = 5
+MAX_MISSING_FRAMES = 15
+BBOX_SMOOTH_ALPHA = 0.2
+KEYPOINT_SMOOTH_ALPHA = 0.2
+SMOOTHER_RESET_IOU = 0.10
+SMOOTHER_RESET_CENTER_RATIO = 0.45
+MIN_FACE_WIDTH = 120
+MIN_FACE_HEIGHT = 120
+
+# ROI，格式为相对人脸框的 (x1, y1, x2, y2)
+ROI_RATIOS = {
+    "forehead": (0.25, 0.12, 0.75, 0.32),
+    "left_cheek": (0.12, 0.48, 0.42, 0.82),
+    "right_cheek": (0.58, 0.48, 0.88, 0.82),
+}
+MIN_ROI_SIZE = 2
+MIN_VALID_ROI_COUNT = 1
+MIN_VALID_PIXEL_RATIO = 0.25
+MIN_PIXEL_VALUE = 30
+MAX_PIXEL_VALUE = 245
+MAX_HIGHLIGHT_SPREAD = 220
+
+# rPPG
+BUFFER_SECONDS = 12.0
+MIN_MEASURE_SECONDS = 10.0
+RESULT_UPDATE_INTERVAL = 1.0
+MIN_BPM = 50.0
+MAX_BPM = 160.0
+FILTER_ORDER = 3
+BPM_SMOOTH_WINDOW = 5
+BPM_MAX_JUMP = 25.0
+RPPG_METHOD = "GREEN"
+MIN_SIGNAL_SAMPLES = 30
+MIN_EFFECTIVE_FPS = 5.0
+MAX_EFFECTIVE_FPS = 120.0
+MIN_SIGNAL_STD = 1e-8
+MIN_PEAK_TO_BACKGROUND = 2.0
+MIN_BAND_POWER_RATIO = 0.05
+
+# 界面与输出
+WINDOW_NAME = "Real-time rPPG Heart Rate"
+OUTPUT_DIR = "outputs"
+SHOW_SIGNAL_PANEL_DEFAULT = True
+ROI_COLORS = {
+    "forehead": (0, 220, 255),
+    "left_cheek": (255, 180, 0),
+    "right_cheek": (180, 0, 255),
+}
+FACE_COLOR = (80, 255, 80)
+KEYPOINT_COLOR = (0, 80, 255)
+
+
+def output_path() -> Path:
+    """返回相对于项目目录解析后的输出目录。"""
+
+    return Path(__file__).resolve().parent / OUTPUT_DIR

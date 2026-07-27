@@ -1,0 +1,7 @@
+numpy>=1.24,<2.0
+scipy>=1.10
+opencv-python>=4.8
+matplotlib>=3.7
+insightface>=0.7.3
+onnxruntime>=1.17
+pytest>=8.0
